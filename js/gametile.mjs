@@ -3,7 +3,6 @@ export default class GameTile {
 
     #tile
     #id
-    #tileLabel
     #startslot
     #currslot
     #homeslot
@@ -75,12 +74,16 @@ export default class GameTile {
         this.toSlot(slot)
     }
 
+    get startslot() {
+        this.#startslot;
+    }
+
     get distance() {
         return slotDistance(this.#currslot, this.#homeslot);
     }
 
     get isPlaced() {
-        return this.distance === 0;
+        return (this.distance === 0);
     }
 
     get tileUI() {
@@ -95,6 +98,5 @@ export default class GameTile {
         }
         this.#tile.style.top = `${pos.x}px`;
         this.#tile.style.left = `${pos.y}px`;
-//        console.log(this.#tilesize)
     }
 }

@@ -91,9 +91,6 @@ h6 {
 
 output {
     display: inline-flex;
-    justify-content: stretch;
-    flex: 1 1 50%;
-    gap: .25rem;
     font-size: var(--fs-panel);
     font-weight: 550;
     & .wx-rune {
@@ -172,7 +169,7 @@ output {
 
 .debugpanel {
     display: flex;
-    width: 20rem;
+    width: 27rem;
     flex-direction: column;
     align-items: stretch;
     padding: 1rem;
@@ -181,7 +178,7 @@ output {
     font-size: var(--fs-panel);
     line-height: 1.5;
 
-    & > .row:nth-child(even) {
+    & > .row:nth-child(odd) {
         background: hsla(0 0 0 / .25);
     }
         
