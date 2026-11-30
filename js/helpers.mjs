@@ -1,3 +1,12 @@
+const startStack = () => {
+    const stack = [...Array(16).keys()];
+    for (let i = stack.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        // Swap elements stack[i] and stack[j] using destructuring
+        [stack[i], stack[j]] = [stack[j], stack[i]];
+    }
+    return stack;
+}
 
 const slotData = (slotid, size) => {
     const row = parseInt(slotid % 4)
@@ -32,7 +41,7 @@ const slotDistance = (s1, s2) => {
     return Math.abs(slotFrom.x - slotTo.x) + Math.abs(slotFrom.y - slotTo.y);
 } 
 
-const countInversions = (arr) => {
+const getInversions = (arr) => {
     let count = 0;
     for (let i = 0; i < arr.length; i++) {
         for (let j = i + 1; j < arr.length; j++) {
@@ -45,4 +54,24 @@ const countInversions = (arr) => {
     return count;
 }
 
-export { slotData, slotDistance, countInversions }
+const getTileData = (arr) => {
+    let moves = 0;
+    let oop = 0;
+    for (let i = 0; i < arr.length; i++) {
+        if (arr[i] !== 15) {
+            const dist = slotDistance(arr[i], i);
+            moves += dist
+
+            if (dist > 0) {
+                oop++
+            }
+        }
+    }
+
+    return {
+        minmoves: moves,
+        misplaced: oop
+    }
+}
+
+export { startStack, slotData, slotDistance, getInversions, getTileData }

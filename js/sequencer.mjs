@@ -16,10 +16,10 @@ btnNew.addEventListener('click', (e) => {
     e.preventDefault();
     const gamedata = gamegrid.newGame();
     solvableOp.textContent = (gamedata.solvable === true) ? "True" : "False"
-    inversalsOp.textContent = gamedata.invertions
+    inversalsOp.textContent = gamedata.inversions
     movecountOp.textContent = gamedata.movecount
     minmovesOp.textContent = gamedata.minmoves
-    displacedOp.textContent = gamedata.displaced
+    displacedOp.textContent = gamedata.misplaced
 })
 
 gamegrid.grid.addEventListener( "tilemove", (ret) => {
@@ -27,13 +27,15 @@ gamegrid.grid.addEventListener( "tilemove", (ret) => {
     inversalsOp.textContent = gamedata.inversions
     movecountOp.textContent = gamedata.movecount
     minmovesOp.textContent = gamedata.minmoves
+    displacedOp.textContent = gamedata.misplaced
 })
 
 const btnRestart = document.querySelector('#restart');
 btnRestart.addEventListener( "click", (e) => {
     e.preventDefault();
     const gamedata = gamegrid.restart();
-    inversalsOp.textContent = gamedata.inversions
-    movecountOp.textContent = gamedata.movecount
-    minmovesOp.textContent = gamedata.minmoves
+    inversalsOp.textContent = gamedata.inversions;
+    movecountOp.textContent = gamedata.movecount;
+    minmovesOp.textContent = gamedata.minmoves;
+    displacedOp.textContent = gamedata.misplaced;
 })

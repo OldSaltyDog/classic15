@@ -80,7 +80,7 @@ export default class GameTile {
     }
 
     get isPlaced() {
-        return this.#currslot === this.#homeslot;
+        return this.distance === 0;
     }
 
     get tileUI() {

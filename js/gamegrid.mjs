@@ -1,5 +1,5 @@
 import GameTile from "./gametile.mjs";
-import { slotDistance, countInversions } from "./helpers.mjs";
+import { startStack, slotDistance, getInversions, getTileData } from "./helpers.mjs";
 
 export default class GameGrid {
 
@@ -61,6 +61,7 @@ export default class GameGrid {
             movedata.movecount = ++this.#movecount;
             movedata.inversions = this.#getInversions();
             movedata.minmoves = this.#minMoves();
+            movedata.misplaced = this.#misplaced();
 
             const event = new CustomEvent("tilemove", { detail: movedata } )
             this.#grid.dispatchEvent(event)
@@ -72,7 +73,7 @@ export default class GameGrid {
             .filter( tile => tile.tileUI.id !== "floater")
             .map( tile => tile.currslot )
 
-        return countInversions(arr)
+        return getInversions(arr)
     }
 
     #minMoves() {
@@ -82,41 +83,36 @@ export default class GameGrid {
             .reduce( (sum, distance) => sum + distance )
     }
 
+    #misplaced() {
+        const oop = this.#tiles
+            .filter( tile => tile.tileUI.id !== "floater")
+            .filter( tile => tile.distance > 0)
+
+        return oop.length
+    }
+
     #gamestart() {
         const inversions = this.#getInversions();
         const floaterRow = (4 - Math.floor(this.#floater.currslot / 4)) - 1;
         const isSolvable = (inversions + floaterRow) % 2 === 0;
-
-        const gamedata = {
+        return {
             solvable: isSolvable,
-            invertions: inversions,
-            displaced: this.#oopTiles(),
+            inversions: inversions,
+            misplaced: this.#misplaced(),
             minmoves: this.#minMoves(),
             movecount: this.#movecount
-        };
-
-        return gamedata;
+        }
     }
 
     #setBoard() {
         if (!this.#startorder)
-            this.#startorder = this.#startStack();
+            this.#startorder = startStack();
 
         this.#movecount = 0;
 
         for (let i = 0; i < this.#tiles.length; i++) {
             this.#tiles[i].toSlot(this.#startorder[i])
         }
-    }
-
-    #startStack() {
-        const stack = [...Array(16).keys()];
-        for (let i = stack.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            // Swap elements stack[i] and stack[j] using destructuring
-            [stack[i], stack[j]] = [stack[j], stack[i]];
-        }
-        return stack;
     }
 
     #oopTiles() {
@@ -132,7 +128,7 @@ export default class GameGrid {
     }
 
     newGame() {
-        this.#startorder = this.#startStack();
+        this.#startorder = startStack();
         this.#setBoard();
         return this.#gamestart()
     }
