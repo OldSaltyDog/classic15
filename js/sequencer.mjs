@@ -1,10 +1,11 @@
 import GameGrid from "./gamegrid.mjs";
+import gamelist from "./../assets/gamefiles/gamelist.json" with { type: "json" };
 
 function updateData(data) {
     inversalsOp.textContent = data.inversions
     movecountOp.textContent = data.movecount
-    minmovesOp.textContent = data.minmoves
-    displacedOp.textContent = data.misplaced
+    distanceOp.textContent = data.minmoves
+    misplacedOp.textContent = data.misplaced
 }
 const gamegrid = new GameGrid();
 //document.querySelector('#tilesize-op').textContent = gamegrid.tileSize;
@@ -15,8 +16,8 @@ const stackOp = document.querySelector("#startstack-op");
 const solvableOp = document.querySelector("#solvable-op");
 const inversalsOp = document.querySelector("#inversals-op");
 const movecountOp = document.querySelector("#movecount-op");
-const minmovesOp = document.querySelector("#minmoves-op");
-const displacedOp = document.querySelector("#displaced-op");
+const distanceOp = document.querySelector("#minmoves-op");
+const misplacedOp = document.querySelector("#displaced-op");
 
 btnNew.addEventListener('click', (e) => {
 
@@ -36,3 +37,5 @@ btnRestart.addEventListener( "click", (e) => {
     e.preventDefault();
     updateData(gamegrid.restart());
 })
+
+console.log(gamelist);

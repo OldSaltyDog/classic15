@@ -60,7 +60,7 @@ export default class GameGrid {
 
             movedata.movecount = ++this.#movecount;
             movedata.inversions = this.#getInversions();
-            movedata.minmoves = this.#minMoves();
+            movedata.minmoves = this.#distance();
             movedata.misplaced = this.#misplaced();
 
             const event = new CustomEvent("tilemove", { detail: movedata } )
@@ -76,7 +76,7 @@ export default class GameGrid {
         return getInversions(arr)
     }
 
-    #minMoves() {
+    #distance() {
         return this.#tiles
             .filter( tile => tile.tileUI.id !== "floater")
             .map( tile => tile.distance )
@@ -105,7 +105,7 @@ export default class GameGrid {
             stack: startslots,
             inversions: inversions,
             misplaced: counts.misplaced,
-            minmoves: counts.minmoves,
+            distance: counts.distance,
             movecount: this.#movecount
         }
     }

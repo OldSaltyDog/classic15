@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="15 Puzzle Game" />
+    <title>Classic15</title>
+    <link rel="stylesheet" href="./css/main.css" />
+</head>
+<style>
+</style>
+<body class="wx-column">
+    
+    <main>
+
+
+        <article class="gamebox">
+            <h3>Classic15</h3>
+            <section id="gamegrid"></section>
+            <section class="row">
+                <button id="restart">
+                    <span class="wx-rune"></span>
+                    <label>Restart</label>
+                </button>
+                <button id="newgame">
+                    <span class="wx-rune"></span>
+                    <label>New</label>
+                </button>
+            </section>
+
+        </article> 
+
+        <article class="debugpanel">
+            <h6>Game</h6>
+            <output id="startstack-op"></output>
+            <section class="row">
+                <span>Solvable:</span>
+                <output id="solvable-op"></output>
+            </section>
+            <section class="row">
+                <span>Move Count:</span>
+                <output id="movecount-op"></output>
+            </section>
+            <section class="row">
+                <span>Min Moves:</span>
+                <output id="minmoves-op"></output>
+            </section>
+            <section class="row">
+                <span>Inversals:</span>
+                <output id="inversals-op"></output>
+            </section>
+            <section class="row">
+                <span>Misplaced:</span>
+                <output id="displaced-op"></output>
+            </section>
+        </article>
+    </main>
+
+</body>
+</html>
+
+<script type="module" src="./js/sequencer.mjs"></script>

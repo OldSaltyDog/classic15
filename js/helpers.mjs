@@ -69,9 +69,35 @@ const getTileData = (arr) => {
     }
 
     return {
-        minmoves: moves,
+        distance: moves,
         misplaced: oop
     }
 }
 
-export { startStack, slotData, slotDistance, getInversions, getTileData }
+const isSolvable = (arr, inv) => {
+    const floatRow = (4 - Math.floor( arr.indexOf(15) / 4)) - 1;
+    return ((inv + floatRow) % 2 === 0);
+}
+
+const buildGame = (stack) => {
+
+    const inverts = getInversions(stack.filter( item => item < 15));
+    
+    if (isSolvable(stack, inverts)) {
+        const tiledata = getTileData(stack);
+        const gamedata = {
+            startstack: stack,
+            inversions: inverts,
+            misplaced: tiledata.misplaced,
+            distance: tiledata.distance
+        }
+
+        return gamedata;
+    }
+    
+    // Return undefined
+    return;
+
+}
+
+export { startStack, slotData, slotDistance, getInversions, getTileData, isSolvable, buildGame }
