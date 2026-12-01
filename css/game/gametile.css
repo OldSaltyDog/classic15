@@ -1,0 +1,35 @@
+.gametile {
+    position: absolute;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: var(--tilesize);
+    height: var(--tilesize);
+    
+    &:not(#floater) {
+        background: linear-gradient(to bottom, #E3E6EB, #C6C9CD);
+        padding: 8px;
+        font-size: var(--fs-tile);
+        color: hsl(194, 100%, 34%);
+        font-weight: 300;
+        border-radius: .25rem;
+        corner-shape: scoop;
+        text-shadow: -1px -1px 1px rgb(255 255 255 / .75), 1px 1px 2px rgb(0 0 0 / .5);
+        box-shadow: 0 0 0 1px #333 inset, 1px 1px 2px #FFF inset, -1px -1px 2px hsla(0 0 0 / .35) inset;
+    }
+}
+
+#floater {
+    position: absolute;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: var(--tilesize);
+    height: var(--tilesize);
+    background: transparent;
+}
+
+:is(.gametile, #floater) {
+    user-select: none;
+    transition: all .2s ease-in-out;
+}

@@ -1,0 +1,17 @@
+:root {
+    --tilesize: 72px;
+    --grid-gap: 0;
+    --panel-pad: 3rem;
+    --panel-gap: 2rem;
+    --panel-padgap: calc(calc(var(--panel-pad) * 2) + calc(var(--panel-gap) / 2));
+
+    --btn-size: 56px;
+    
+    --panel-w: calc(var(--grid-w) + calc(var(--panel-pad) * 2));
+    --fs-tile: 48px;
+    --fs-buttons: calc(var(--btn-size) - 16);
+    --fs-panel: 1.5rem;
+
+
+    
+}

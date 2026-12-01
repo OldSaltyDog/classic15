@@ -1,0 +1,36 @@
+:root {
+    font-size: 100%;
+}
+
+.dosis-tiles {
+    font-family: "Dosis";
+    font-weight: 700;
+}
+
+html {
+
+}
+
+body {
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: "Outfit";
+    background: linear-gradient(to bottom, #CCC, #BBB);
+}
+
+main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--panel-gap);
+}
+
+
+
+#logo {
+    width: 256px;
+    aspect-ratio: 4;
+}

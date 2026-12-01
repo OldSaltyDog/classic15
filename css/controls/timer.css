@@ -1,0 +1,10 @@
+#timer-ui {
+    font-family: "Google Sans Code";
+    color: #a0a6a9;
+    text-shadow: -1px -1px 1px hsl(0 100% 100% / .2), 1px 1px 2px hsl(0 0 0 / .5);
+    display: block;
+    font-size: 1.75rem;
+    line-height: 1.25;
+    font-weight: 450;
+    text-align: center;
+}

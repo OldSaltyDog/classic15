@@ -1,0 +1,47 @@
+.gamebox {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    padding: var(--panel-pad);
+    gap: var(--panel-gap);
+
+    background: linear-gradient(to bottom, #EEE, #CCC);
+    box-shadow: 0 0 0 4px hsl(194, 100%, 34%) inset, 0 0 2px 4px hsla(0 0 0 / .20) inset, 2px 4px 12px 0 hsla(0 0 0 / .25);
+    border-radius: .5rem;
+}
+
+:is(.gameboard, .databoard) {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    height: 100%;
+}
+
+.gameboard {
+    gap: 1rem;
+}
+
+.databoard {
+    font-size: var(--fs-panel);
+    padding: .5rem;
+    gap: .25rem;
+    width: 17rem;
+
+    & > .data-row {
+        display: flex;
+        justify-content: stretch;
+
+        & > :is(span, output) {
+            display: inline-flex;
+
+        }
+
+        & > span {
+
+        }
+
+        & > output {
+            
+        }
+     }
+}

@@ -1,41 +1,50 @@
 import GameGrid from "./gamegrid.mjs";
+import RanGen from "./rangen.mjs";
 import gamelist from "./../assets/gamefiles/gamelist.json" with { type: "json" };
 
 function updateData(data) {
-    inversalsOp.textContent = data.inversions
-    movecountOp.textContent = data.movecount
-    distanceOp.textContent = data.minmoves
-    misplacedOp.textContent = data.misplaced
+    document.querySelector("#inversals-op").textContent = data.inversions
+    document.querySelector("#movecount-op").textContent = data.movecount
+    document.querySelector("#minmoves-op").textContent = data.minmoves
+    document.querySelector("#displaced-op").textContent = data.misplaced
 }
-const gamegrid = new GameGrid();
-//document.querySelector('#tilesize-op').textContent = gamegrid.tileSize;
 
-const btnNew = document.querySelector("#newgame");
+function bindButtons() {
+    document.querySelector("#newgame").addEventListener('click', (e) => {
+        e.preventDefault();
+        const num = RanGen()
 
-const stackOp = document.querySelector("#startstack-op");
-const solvableOp = document.querySelector("#solvable-op");
-const inversalsOp = document.querySelector("#inversals-op");
-const movecountOp = document.querySelector("#movecount-op");
-const distanceOp = document.querySelector("#minmoves-op");
-const misplacedOp = document.querySelector("#displaced-op");
+        const gamedata = gamegrid.newGame();
+        updateData(gamedata);
+    })
 
-btnNew.addEventListener('click', (e) => {
+    document.querySelector('#restart').addEventListener( "click", (e) => {
+        e.preventDefault();
+        updateData(gamegrid.restart());
+    })
 
-    e.preventDefault();
-    const gamedata = gamegrid.newGame();
-    stackOp.textContent = gamedata.stack;
-    solvableOp.textContent = (gamedata.solvable === true) ? "True" : "False"
-    updateData(gamedata);
+    document.querySelector("#newgame").addEventListener('click', (e) => {
+        e.preventDefault();
+        const num = RanGen()
+
+        const gamedata = gamegrid.newGame();
+        updateData(gamedata);
+    })
+}
+
+
+document.addEventListener( "DOMContentLoaded", () => {
+    
+    const gamesList = JSON.parse(gamelist)
+    console.log(gamesList)
 })
 
+
+
+
+
+const gamegrid = new GameGrid();
 gamegrid.grid.addEventListener( "tilemove", (ret) => {
     updateData(ret.detail);
 })
 
-const btnRestart = document.querySelector('#restart');
-btnRestart.addEventListener( "click", (e) => {
-    e.preventDefault();
-    updateData(gamegrid.restart());
-})
-
-console.log(gamelist);

@@ -18,7 +18,7 @@ export default class GameGrid {
 
     #setGrid() {
         this.#grid = document.querySelector('#gamegrid');
-        this.#gridbox= this.#grid.getBoundingClientRect();
+        this.#gridbox = this.#grid.getBoundingClientRect();
         this.#tilesize = (this.#gridbox.width / 4); 
     }
 
@@ -133,10 +133,15 @@ export default class GameGrid {
         return this.#tilesize;
     }
 
-    newGame() {
+    newGame(data) {
+        const gameCount = gamelist
         this.#startorder = startStack();
         this.#setBoard();
         return this.#gamestart()
+    }
+
+    loadGame(data) {
+
     }
 
     restart() {

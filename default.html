@@ -13,48 +13,44 @@
 <body class="wx-column">
     
     <main>
-
-
         <article class="gamebox">
-            <h3>Classic15</h3>
-            <section id="gamegrid"></section>
-            <section class="row">
-                <button id="restart">
-                    <span class="wx-rune"></span>
-                    <label>Restart</label>
-                </button>
-                <button id="newgame">
-                    <span class="wx-rune"></span>
-                    <label>New</label>
-                </button>
+            <section class="gameboard">
+                <section id="gamegrid"></section>
+                <section class="buttonrow">
+                    <button class="gamebutton" id="restart">
+                        <span class="wx-rune">restart_alt</span>
+                    </button>
+                    <button class="gamebutton" id="newgame">
+                        <span class="wx-rune">local_activity</span>
+                    </button>
+                    <button class="gamebutton" id="loadgame">
+                        <span class="wx-rune">open_jam</span>
+                    </button>
+                </section>
             </section>
-
+            <section class="databoard">
+                <section class="data-row">
+                    <span class="wx-rune">timer</span>
+                    <output id="timer-ui">00:00.000</output>
+                </section>
+                <section class="data-row">
+                    <span class="wx-rune">output</span>
+                    <output id="movecount-op"></output>
+                </section>
+                <section class="data-row">
+                    <span class="wx-rune">measuring_tape</span>
+                    <output id="minmoves-op"></output>
+                </section>
+                <section class="data-row">
+                    <span class="wx-rune">compare_arrows</span>
+                    <output id="inversals-op"></output>
+                </section>
+                <section class="data-row">
+                    <span class="wx-rune">wrong_location:</span>
+                    <output id="displaced-op"></output>
+                </section>
+            </section>
         </article> 
-
-        <article class="debugpanel">
-            <h6>Game</h6>
-            <output id="startstack-op"></output>
-            <section class="row">
-                <span>Solvable:</span>
-                <output id="solvable-op"></output>
-            </section>
-            <section class="row">
-                <span>Move Count:</span>
-                <output id="movecount-op"></output>
-            </section>
-            <section class="row">
-                <span>Min Moves:</span>
-                <output id="minmoves-op"></output>
-            </section>
-            <section class="row">
-                <span>Inversals:</span>
-                <output id="inversals-op"></output>
-            </section>
-            <section class="row">
-                <span>Misplaced:</span>
-                <output id="displaced-op"></output>
-            </section>
-        </article>
     </main>
 
 </body>
