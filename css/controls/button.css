@@ -8,6 +8,21 @@ button {
     justify-content: center;
     align-items: center;
     border-radius: 50%;
+    background: linear-gradient(to bottom, #F3F6FB, #E0E6EA);
+    color: hsl(194, 100%, 34%);
+    text-shadow: -1px -1px 1px rgb(255 255 255 / .75), 1px 1px 2px rgb(0 0 0 / .5);
+    box-shadow: 
+        0 0 1px 0 hsl(0 0 0 / .25),
+        0 0 1px 0 hsl(0 0 0 / .25) inset;
+    transition: all .2s ease-in-out;
+    font-variation-settings: "FILL" 0;
+    
+        &:hover {
+            background: hsl(194, 100%, 34%);
+            color:#FFF;
+            font-variation-settings: "FILL" 1;
+            transition: all .2s ease-in-out;
+        }
 }
 
 .buttonrow {

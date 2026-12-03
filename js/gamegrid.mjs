@@ -60,7 +60,7 @@ export default class GameGrid {
 
             movedata.movecount = ++this.#movecount;
             movedata.inversions = this.#getInversions();
-            movedata.minmoves = this.#distance();
+            movedata.distance = this.#distance();
             movedata.misplaced = this.#misplaced();
 
             const event = new CustomEvent("tilemove", { detail: movedata } )
@@ -134,10 +134,9 @@ export default class GameGrid {
     }
 
     newGame(data) {
-        const gameCount = gamelist
-        this.#startorder = startStack();
+        this.#startorder = data;
         this.#setBoard();
-        return this.#gamestart()
+        return this.#gamestart();
     }
 
     loadGame(data) {

@@ -23,6 +23,7 @@
 
 .databoard {
     font-size: var(--fs-panel);
+    color: #367;
     padding: .5rem;
     gap: .25rem;
     width: 17rem;
@@ -30,14 +31,17 @@
     & > .data-row {
         display: flex;
         justify-content: stretch;
-
+        gap: .5rem;
+        &:nth-child(even) {
+            background: hsl(0 0% 100% / .1);
+        }
         & > :is(span, output) {
             display: inline-flex;
 
         }
 
-        & > span {
-
+        & > .wx-rune {
+            font-weight: 550;
         }
 
         & > output {
