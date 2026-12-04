@@ -12,6 +12,10 @@
     --fs-buttons: calc(var(--btn-size) - 16);
     --fs-panel: 1.5rem;
 
-
+    --clr-pri: hsl(185, 70%, 35%);
+    --fc-l: hsl(0, 0%, 95%);
+    --bg-tile: linear-gradient(to bottom, hsl(205 15% 95% / 1), hsl(195 10% 90% / 1));
+    --br-tile: .75rem;
+    --bg-panel: linear-gradient(to bottom, hsl(0 0 85% / 1), hsl(0 0 75% / 1));
     
 }

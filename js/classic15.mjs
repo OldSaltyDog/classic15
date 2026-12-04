@@ -11,7 +11,7 @@ function newGame() {
 }
 
 function updateData(data) {
-    document.querySelector("#stack-op").textContent = data.stack.join(",");
+//    document.querySelector("#stack-op").textContent = data.stack.join(",");
     document.querySelector("#inversals-op").textContent = data.inversions;
     document.querySelector("#movecount-op").textContent = data.movecount;
     document.querySelector("#minmoves-op").textContent = data.distance;

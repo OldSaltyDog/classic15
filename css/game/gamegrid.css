@@ -4,5 +4,6 @@
     width: calc(var(--tilesize) * 4);
     height: calc(var(--tilesize) * 4);
     background: linear-gradient(#707880, #636669);
-    box-shadow: 0 0 0 2px hsl(194, 100%, 34%);
+    box-shadow: 0 0 0 4px var(--clr-pri);
+    border-radius: var(--br-tile);
 }

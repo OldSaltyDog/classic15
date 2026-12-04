@@ -18,7 +18,8 @@ body {
     align-items: center;
     height: 100vh;
     font-family: "Outfit";
-    background: linear-gradient(to bottom, #CCC, #BBB);
+    background: linear-gradient(135deg, hsl(0 0 35%), hsl(0 0 40%));
+    background-blend-mode: overlay, soft-light, normal;
 }
 
 main {
