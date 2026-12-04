@@ -2,6 +2,13 @@ import GameGrid from "./gamegrid.mjs";
 import RanGen from "./rangen.mjs";
 import {gamelist} from "../assets/gamefiles/gamelist.mjs";
 
+function newGame() {
+    const num = RanGen(gamelist.length - 1);
+    const game = gamelist[num];
+    const gamedata = gamegrid.newGame(game);
+    updateData(gamedata);
+}
+
 function updateData(data) {
     document.querySelector("#inversals-op").textContent = data.inversions
     document.querySelector("#movecount-op").textContent = data.movecount
@@ -28,11 +35,7 @@ function bindButtons() {
 
     document.querySelector("#newgame").addEventListener('click', (e) => {
         e.preventDefault();
-        const num = RanGen(gamelist.length - 1);
-        const game = gamelist[num];
-        const gamedata = gamegrid.newGame(game);
-        updateData(gamedata);
-        console.log(gamedata)
+        newGame();
     })
 
     document.querySelector("#close-win").addEventListener('click', (e) => {
@@ -50,7 +53,7 @@ gamegrid.grid.addEventListener( "tilemove", (ret) => {
 
 document.addEventListener( "DOMContentLoaded", () => {
     bindButtons();
-      
+    newGame();
 })
 
 

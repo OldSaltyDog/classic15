@@ -31,10 +31,9 @@ export default class GameGrid {
             this.#tiles[i] = new GameTile(i, ts);
             this.#tiles[i].label = i + 1;
             this.#tiles[i].homeslot = i;
-            this.#tiles[i].toSlot(i);
+//            this.#tiles[i].toSlot(i);
             this.#tiles[i].tileUI.addEventListener( "tileclick", (e) => {
                 e.stopPropagation();
-                console.log(e)
                 this.#moveTile(e.detail);
             })
         }
@@ -46,13 +45,13 @@ export default class GameGrid {
         const floater = new GameTile(15, this.#tilesize)
         floater.label = " ";
         floater.isFloater = true;
-        floater.toSlot(15);
+//        floater.toSlot(15);
         this.#tiles.push(floater);
 
         this.#floater = floater;
     }
 
-    #applyMove(movedata) {
+    #applyMove() {
 
     }
 
@@ -64,15 +63,10 @@ export default class GameGrid {
             this.#tiles[movedata.tileid].toSlot(floatSlot);
             this.#floater.toSlot(tileSlot);
 
-            const currBoard = this.#currBoard();
-            const hash = currBoard.join(",");
-            this.#boardSet.add(hash);
-
             movedata.movecount = ++this.#movecount;
             movedata.inversions = this.#getInversions();
             movedata.distance = this.#distance();
             movedata.misplaced = this.#misplaced();
-
             const event = new CustomEvent("tilemove", { detail: movedata } )
             this.#grid.dispatchEvent(event)
         }
@@ -99,6 +93,13 @@ export default class GameGrid {
             .filter( tile => tile.distance > 0)
 
         return oop.length
+    }
+
+    #openTiles() {
+        const floater = this.#floater.currslot;
+        return this.#tiles
+            .filter( tile => slotDistance(floater, tile.currslot) === 1)
+            .map( tile => tile.id );
     }
 
     #gamestart() {
