@@ -58,12 +58,11 @@ export default class GameGrid {
         const floatSlot = this.#floater.currslot
         const tile = this.#tiles[tileid];
         const tileSlot = tile.currslot;
-        
         if ( slotDistance(tileSlot, floatSlot) === 1 ) {
             tile.toSlot(floatSlot);
             this.#floater.toSlot(tileSlot);
-
             const ret = {
+                stack: this.#currBoard(),
                 movecount: ++this.#movecount,
                 distance: this.#distance(),
                 inversions: this.#getInversions(),
@@ -107,6 +106,7 @@ export default class GameGrid {
 
     #gamestart() {
         return {
+            stack: this.#currBoard(),
             inversions: this.#getInversions(),
             misplaced: this.#misplaced(),
             distance: this.#distance(),
@@ -115,15 +115,15 @@ export default class GameGrid {
     }
 
     #currBoard() {
-        return this.#tiles.map( tile => tile.currslot );
+        const tiles = [...this.#tiles]
+            .sort( (a, b) => a.currslot - b.currslot )
+            .map( (tile) => tile.id )
+
+        return tiles;
+            
     }
 
     #setBoard() {
-        if (!this.#startorder)
-            this.#startorder = startStack();
-
-        const hash = this.#startorder.join(",");
-        this.#boardSet.add(hash);
         this.#movecount = 0;
 
         for (let i = 0; i < this.#tiles.length; i++) {
@@ -154,3 +154,4 @@ export default class GameGrid {
         this.#tiles.map( tile => tile.toHome() );
     }
 }
+

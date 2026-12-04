@@ -10,7 +10,7 @@
     --panel-w: calc(var(--grid-w) + calc(var(--panel-pad) * 2));
     --fs-tile: 48px;
     --fs-buttons: calc(var(--btn-size) - 16);
-    --fs-panel: 2rem;
+    --fs-panel: 1.5rem;
 
 
     
