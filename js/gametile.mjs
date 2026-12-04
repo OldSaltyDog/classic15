@@ -53,6 +53,10 @@ export default class GameTile {
         this.#tile.textContent = val;
     }
 
+    get label() {
+        return this.#tile.textContent;
+    }
+
     set isFloater(val = true) {
         this.#tile.id = "floater"
     }

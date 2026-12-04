@@ -43,7 +43,7 @@ export default class GameGrid {
 
     #addFloater() {
         const floater = new GameTile(15, this.#tilesize)
-        floater.label = " ";
+        floater.label = "*";
         floater.isFloater = true;
         this.#tiles.push(floater);
 
@@ -117,7 +117,7 @@ export default class GameGrid {
     #currBoard() {
         const tiles = [...this.#tiles]
             .sort( (a, b) => a.currslot - b.currslot )
-            .map( (tile) => tile.id )
+            .map( (tile) => tile.label )
 
         return tiles;
             

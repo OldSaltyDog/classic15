@@ -27,6 +27,7 @@
     width: var(--tilesize);
     height: var(--tilesize);
     background: transparent;
+    color: transparent;
 }
 
 :is(.gametile, #floater) {
