@@ -17,11 +17,14 @@
             <section class="gameboard">
                 <section id="gamegrid"></section>
                 <section class="buttonrow">
+                    <button class="gamebutton" id="newgame">
+                        <span class="wx-rune">local_activity</span>
+                    </button>
                     <button class="gamebutton" id="restart">
                         <span class="wx-rune">restart_alt</span>
                     </button>
-                    <button class="gamebutton" id="newgame">
-                        <span class="wx-rune">local_activity</span>
+                    <button class="gamebutton" id="reorder">
+                        <span class="wx-rune">unfold_more</span>
                     </button>
                     <button class="gamebutton" id="loadgame">
                         <span class="wx-rune">bug_report</span>
@@ -34,17 +37,22 @@
                     <output id="timer-ui">00:00.000</output>
                 </section>
                 <section class="data-row">
-                    <span class="wx-rune">output</span>
+                    <span class="wx-rune">swap_horizontal_circle</span>
+                    <output id="inversals-op"></output>
+                </section>
+                <section class="data-row">
+                    <span class="wx-rune">move</span>
                     <output id="movecount-op"></output>
                 </section>
                 <section class="data-row">
-                    <span class="wx-rune">measuring_tape</span>
+                    <span class="wx-rune">distance</span>
                     <output id="minmoves-op"></output>
                 </section>
                 <section class="data-row">
-                    <span class="wx-rune">compare_arrows</span>
-                    <output id="inversals-op"></output>
+                    <span class="wx-rune">add_location</span>
+                    <output id="allmoves-op"></output>
                 </section>
+                
                 <section class="data-row">
                     <span class="wx-rune">wrong_location</span>
                     <output id="displaced-op"></output>

@@ -34,7 +34,7 @@ export default class GameGrid {
 //            this.#tiles[i].toSlot(i);
             this.#tiles[i].tileUI.addEventListener( "tileclick", (e) => {
                 e.stopPropagation();
-                this.#moveTile(e.detail);
+                this.#moveTile(i);
             })
         }
 
@@ -45,7 +45,6 @@ export default class GameGrid {
         const floater = new GameTile(15, this.#tilesize)
         floater.label = " ";
         floater.isFloater = true;
-//        floater.toSlot(15);
         this.#tiles.push(floater);
 
         this.#floater = floater;
@@ -55,19 +54,23 @@ export default class GameGrid {
 
     }
 
-    #moveTile(movedata) {
+    #moveTile(tileid) {
         const floatSlot = this.#floater.currslot
-        const tileSlot = movedata.currslot  
-        const counts = getTileData(this.#tiles.map( tile => tile.id));
+        const tile = this.#tiles[tileid];
+        const tileSlot = tile.currslot;
+        
         if ( slotDistance(tileSlot, floatSlot) === 1 ) {
-            this.#tiles[movedata.tileid].toSlot(floatSlot);
+            tile.toSlot(floatSlot);
             this.#floater.toSlot(tileSlot);
 
-            movedata.movecount = ++this.#movecount;
-            movedata.inversions = this.#getInversions();
-            movedata.distance = this.#distance();
-            movedata.misplaced = this.#misplaced();
-            const event = new CustomEvent("tilemove", { detail: movedata } )
+            const ret = {
+                movecount: ++this.#movecount,
+                distance: this.#distance(),
+                inversions: this.#getInversions(),
+                misplaced: this.#misplaced()
+            }
+
+            const event = new CustomEvent("tilemove", { detail: ret } );
             this.#grid.dispatchEvent(event)
         }
     }
@@ -145,5 +148,9 @@ export default class GameGrid {
     restart() {
         this.#setBoard();
         return this.#gamestart()
+    }
+
+    ordered() {
+        this.#tiles.map( tile => tile.toHome() );
     }
 }

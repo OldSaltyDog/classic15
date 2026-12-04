@@ -100,4 +100,8 @@ export default class GameTile {
         this.#tile.style.top = `${pos.x}px`;
         this.#tile.style.left = `${pos.y}px`;
     }
+
+    toHome() {
+        this.toSlot(this.#homeslot);
+    }
 }

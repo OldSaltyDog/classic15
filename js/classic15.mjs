@@ -13,6 +13,7 @@ function updateData(data) {
     document.querySelector("#inversals-op").textContent = data.inversions
     document.querySelector("#movecount-op").textContent = data.movecount
     document.querySelector("#minmoves-op").textContent = data.distance
+    document.querySelector("#allmoves-op").textContent = data.movecount + data.distance
     document.querySelector("#displaced-op").textContent = data.misplaced
 
     if (data.distance === 0) {
@@ -36,6 +37,11 @@ function bindButtons() {
     document.querySelector("#newgame").addEventListener('click', (e) => {
         e.preventDefault();
         newGame();
+    })
+
+    document.querySelector("#reorder").addEventListener('click', (e) => {
+        e.preventDefault();
+        gamegrid.ordered();
     })
 
     document.querySelector("#close-win").addEventListener('click', (e) => {
