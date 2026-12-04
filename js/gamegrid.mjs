@@ -10,10 +10,12 @@ export default class GameGrid {
     #tilesize
     #startorder
     #movecount
+    #boardSet
 
     constructor() {
         this.#setGrid();
         this.#addTiles();
+        this.#boardSet = new Set();
     }
 
     #setGrid() {
@@ -50,13 +52,21 @@ export default class GameGrid {
         this.#floater = floater;
     }
 
+    #applyMove(movedata) {
+
+    }
+
     #moveTile(movedata) {
         const floatSlot = this.#floater.currslot
         const tileSlot = movedata.currslot  
         const counts = getTileData(this.#tiles.map( tile => tile.id));
         if ( slotDistance(tileSlot, floatSlot) === 1 ) {
-            this.#tiles[movedata.tileid].toSlot(floatSlot)
-            this.#floater.toSlot(tileSlot)
+            this.#tiles[movedata.tileid].toSlot(floatSlot);
+            this.#floater.toSlot(tileSlot);
+
+            const currBoard = this.#currBoard();
+            const hash = currBoard.join(",");
+            this.#boardSet.add(hash);
 
             movedata.movecount = ++this.#movecount;
             movedata.inversions = this.#getInversions();
@@ -100,10 +110,16 @@ export default class GameGrid {
         }
     }
 
+    #currBoard() {
+        return this.#tiles.map( tile => tile.currslot );
+    }
+
     #setBoard() {
         if (!this.#startorder)
             this.#startorder = startStack();
 
+        const hash = this.#startorder.join(",");
+        this.#boardSet.add(hash);
         this.#movecount = 0;
 
         for (let i = 0; i < this.#tiles.length; i++) {
