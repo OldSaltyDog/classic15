@@ -28,7 +28,7 @@
 
 .databoard {
     font-size: var(--fs-panel);
-    color: #367;
+    color: #36393B;
     padding: .5rem;
     gap: .25rem;
 
@@ -49,7 +49,8 @@
         }
 
         & > output {
-            
+            width: 2rem;
+            justify-content: flex-end;
         }
      }
 }

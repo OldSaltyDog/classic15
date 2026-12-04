@@ -66,3 +66,11 @@ main {
 ::backdrop {
     background: hsl(0 0% 0% / .5);
 }
+
+pre {
+    display: inline-block;
+    width: 40rem;
+    height: 25rem;
+    background: #222428;
+    color: #CCCC00;
+}

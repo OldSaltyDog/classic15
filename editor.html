@@ -13,51 +13,57 @@
 <body class="wx-column">
     
     <main>
-
-
         <article class="gamebox">
-            <h3>Classic15</h3>
-            <section id="gamegrid"></section>
-            <section class="row">
-                <button id="restart">
-                    <span class="wx-rune"></span>
-                    <label>Restart</label>
-                </button>
-                <button id="newgame">
-                    <span class="wx-rune"></span>
-                    <label>New</label>
-                </button>
+            <section class="gameboard">
+                <section id="gamegrid"></section>
+                <section class="buttonrow">
+                    <button class="gamebutton" id="savegame">
+                        <span class="wx-rune">save</span>
+                    </button>
+                    <button class="gamebutton" id="resetgrid">
+                        <span class="wx-rune">reset_wrench</span>
+                    </button>
+                    <button class="gamebutton" id="savelist">
+                        <span class="wx-rune">file_save</span>
+                    </button>
+                </section>
             </section>
-
+            <section class="databoard">
+                <section class="data-row">
+                    <span class="wx-rune">data_array</span>
+                    <output id="stack-op"></output>
+                </section>
+                <section class="data-row">
+                    <span class="wx-rune">move</span>
+                    <output id="movecount-op"></output>
+                </section>
+                <section class="data-row">
+                    <span class="wx-rune">distance</span>
+                    <output id="distance-op"></output>
+                </section>
+                <section class="data-row">
+                    <span class="wx-rune">swap_horizontal_circle</span>
+                    <output id="inversals-op"></output>
+                </section>
+                <section class="data-row">
+                    <span class="wx-rune">wrong_location</span>
+                    <output id="misplaced-op"></output>
+                </section>
+            </section>
         </article> 
 
-        <article class="debugpanel">
-            <h6>Game</h6>
-            <output id="startstack-op"></output>
-            <section class="row">
-                <span>Solvable:</span>
-                <output id="solvable-op"></output>
-            </section>
-            <section class="row">
-                <span>Move Count:</span>
-                <output id="movecount-op"></output>
-            </section>
-            <section class="row">
-                <span>Min Moves:</span>
-                <output id="minmoves-op"></output>
-            </section>
-            <section class="row">
-                <span>Inversals:</span>
-                <output id="inversals-op"></output>
-            </section>
-            <section class="row">
-                <span>Misplaced:</span>
-                <output id="displaced-op"></output>
-            </section>
-        </article>
+        <table class="wx-datatable" id="list-table">
+            <tr>
+                <th><span class="wx-rune">barcode_scanner</span></th>
+                <th><span class="wx-rune">distance</span></th>
+                <th><span class="wx-rune">wrong_location</span></th>
+                <th><span class="wx-rune">swap_horizontal_circle</span></th>
+            </tr>
+
+        </table>
     </main>
 
 </body>
 </html>
 
-<script type="module" src="./js/sequencer.mjs"></script>
+<script type="module" src="./js/editor15.mjs"></script>

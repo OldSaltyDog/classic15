@@ -44,6 +44,7 @@ export default class GameGrid {
     #addFloater() {
         const floater = new GameTile(15, this.#tilesize)
         floater.label = "*";
+        floater.homeslot = 15;
         floater.isFloater = true;
         this.#tiles.push(floater);
 
@@ -62,7 +63,6 @@ export default class GameGrid {
             tile.toSlot(floatSlot);
             this.#floater.toSlot(tileSlot);
             const ret = {
-                stack: this.#currBoard(),
                 movecount: ++this.#movecount,
                 distance: this.#distance(),
                 inversions: this.#getInversions(),
@@ -105,22 +105,15 @@ export default class GameGrid {
     }
 
     #gamestart() {
-        return {
-            stack: this.#currBoard(),
-            inversions: this.#getInversions(),
-            misplaced: this.#misplaced(),
-            distance: this.#distance(),
-            movecount: this.#movecount
-        }
+        return this.gameData;
     }
 
     #currBoard() {
         const tiles = [...this.#tiles]
             .sort( (a, b) => a.currslot - b.currslot )
-            .map( (tile) => tile.label )
+            .map( (tile) => tile.id )
 
         return tiles;
-            
     }
 
     #setBoard() {
@@ -139,6 +132,16 @@ export default class GameGrid {
         return this.#tilesize;
     }
 
+    get gameData() {
+        return {
+            stack: this.#currBoard(),
+            inversions: this.#getInversions(),
+            misplaced: this.#misplaced(),
+            distance: this.#distance(),
+            movecount: this.#movecount
+        }
+    }
+
     newGame(data) {
         this.#startorder = data;
         this.#setBoard();
@@ -147,11 +150,14 @@ export default class GameGrid {
 
     restart() {
         this.#setBoard();
-        return this.#gamestart()
+        return this.#gamestart();
     }
 
     ordered() {
         this.#tiles.map( tile => tile.toHome() );
+        this.#startorder = [ 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15];
+        this.#movecount = 0;
+        return this.#gamestart();
     }
 }
 
