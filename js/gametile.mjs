@@ -91,6 +91,7 @@ export default class GameTile {
     }
 
     toSlot(slot) {
+//        console.log(`id: ${this.id}, slot: ${slot}`);
         this.#currslot = slot;
         const pos = {
             x: parseInt(slot / 4) * this.#tilesize,

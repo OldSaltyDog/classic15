@@ -32,7 +32,7 @@ export default class GameGrid {
             this.#tiles[i].toSlot(i);
             this.#tiles[i].tileUI.addEventListener( "tileclick", (e) => {
                 e.stopPropagation();
-                const tileId = parseInt(e.target.id.match(/\d+/g))
+                console.log(e)
                 this.#moveTile(e.detail);
             })
         }
@@ -52,7 +52,7 @@ export default class GameGrid {
 
     #moveTile(movedata) {
         const floatSlot = this.#floater.currslot
-        const tileSlot = movedata.currslot
+        const tileSlot = movedata.currslot  
         const counts = getTileData(this.#tiles.map( tile => tile.id));
         if ( slotDistance(tileSlot, floatSlot) === 1 ) {
             this.#tiles[movedata.tileid].toSlot(floatSlot)
@@ -93,19 +93,11 @@ export default class GameGrid {
 
     #gamestart() {
         const inversions = this.#getInversions();
-        const floaterRow = (4 - Math.floor(this.#floater.currslot / 4)) - 1;
-        const isSolvable = (inversions + floaterRow) % 2 === 0;
-        const startslots = this.#tiles
-            .sort( (a,b) => a.currslot - b.currslot)
-            .map( tile => tile.id)
-        const counts = getTileData(this.#tiles.map( tile => tile.id))
         
         return {
-            solvable: isSolvable,
-            stack: startslots,
-            inversions: inversions,
-            misplaced: counts.misplaced,
-            distance: counts.distance,
+            inversions: this.#getInversions(),
+            misplaced: this.#misplaced(),
+            distance: this.#distance(),
             movecount: this.#movecount
         }
     }
