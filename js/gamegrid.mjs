@@ -92,8 +92,6 @@ export default class GameGrid {
     }
 
     #gamestart() {
-        const inversions = this.#getInversions();
-        
         return {
             inversions: this.#getInversions(),
             misplaced: this.#misplaced(),
@@ -113,10 +111,6 @@ export default class GameGrid {
         }
     }
 
-    #oopTiles() {
-        return this.#tiles.filter( tile => tile.distance > 0 ).length;
-    }
-
     get grid() {
         return this.#grid
     }
@@ -129,10 +123,6 @@ export default class GameGrid {
         this.#startorder = data;
         this.#setBoard();
         return this.#gamestart();
-    }
-
-    loadGame(data) {
-
     }
 
     restart() {
