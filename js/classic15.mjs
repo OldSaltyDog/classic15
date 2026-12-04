@@ -2,11 +2,12 @@ import GameGrid from "./gamegrid.mjs";
 import RanGen from "./rangen.mjs";
 import GameTimer from "./timer.mjs";
 import {gamelist} from "../assets/gamefiles/gamelist.mjs";
+import debugGames from "../assets/gamefiles/debugging.mjs";
 
 function newGame() {
-    const num = RanGen(gamelist.length - 1);
-    const game = gamelist[num];
-    const gamedata = gamegrid.newGame(game);
+    const num = RanGen(debugGames.length - 1);
+    const game = debugGames[num];
+    const gamedata = gamegrid.newGame(game.stack);
     updateData(gamedata);
 }
 
