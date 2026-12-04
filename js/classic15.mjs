@@ -9,7 +9,7 @@ function updateData(data) {
     document.querySelector("#displaced-op").textContent = data.misplaced
 
     if (data.distance === 0) {
-        document.querySelector("#status-op").textContent = "You Win!"
+        winModal.showModal();
     }
 }
 
@@ -22,7 +22,7 @@ function bindButtons() {
     document.querySelector('#loadgame').addEventListener( "click", (e) => {
         e.preventDefault();
         const stack = [ 0,1,2,3,4,5,6,7,8,9,10,15,12,13,14,11 ];
-        gamegrid.loadGame(stack);
+        gamegrid.newGame(stack);
         updateData(gamegrid.newGame(stack));
     })
 
@@ -34,7 +34,14 @@ function bindButtons() {
         updateData(gamedata);
         console.log(gamedata)
     })
+
+    document.querySelector("#close-win").addEventListener('click', (e) => {
+        e.preventDefault();
+        winModal.close();
+    })
 }
+
+const winModal = document.querySelector("#gamewon-win");
 
 const gamegrid = new GameGrid();
 gamegrid.grid.addEventListener( "tilemove", (ret) => {
@@ -43,6 +50,7 @@ gamegrid.grid.addEventListener( "tilemove", (ret) => {
 
 document.addEventListener( "DOMContentLoaded", () => {
     bindButtons();
+      
 })
 
 

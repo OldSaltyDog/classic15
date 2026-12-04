@@ -1,5 +1,5 @@
 
-button {
+.gamebutton {
     display: flex;
     width: 3.5rem;
     height: 3.5rem;
@@ -23,6 +23,15 @@ button {
             font-variation-settings: "FILL" 1;
             transition: all .2s ease-in-out;
         }
+}
+
+.wx-button {
+    display: inline-flex;
+    flex: 0 0 auto;
+    justify-content: center;
+    align-items: center;
+    gap: .5rem;
+    padding: .5rem 1rem;
 }
 
 .buttonrow {
